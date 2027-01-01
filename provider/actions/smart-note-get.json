@@ -1,0 +1,92 @@
+{
+  "$comment": "GET /v2/conferenceRecords/{conferenceRecordId}/smartNotes/{smartNoteId} -- the Meet v2 reference, read 2027-01-01. How a smartNote.v2.fileGenerated event's resource name is turned into the file.",
+  "operation": "smart_note_get",
+  "kind": "smart_note_get",
+  "title": "Get smart note",
+  "description": "Read one smart note of a Meet conference, and where its file is.",
+  "summary": "a conference smart note",
+  "icon": "🗒️",
+  "docs": "https://developers.google.com/workspace/meet/api/reference/rest/v2/conferenceRecords.smartNotes/get",
+  "sideEffects": "none",
+  "request": {
+    "method": "GET",
+    "path": "/conferenceRecords/{conferenceRecordId}/smartNotes/{smartNoteId}",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "conferenceRecordId",
+      "label": "Conference record ID",
+      "required": true,
+      "description": "The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name).",
+      "send": {
+        "in": "path",
+        "as": "conferenceRecordId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "smartNoteId",
+      "label": "Smart note ID",
+      "required": true,
+      "description": "The id after the last slash of a smartNotes/{id} name from smart_note_list.",
+      "send": {
+        "in": "path",
+        "as": "smartNoteId",
+        "value": "string"
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.name",
+      "type": "string",
+      "description": "conferenceRecords/{id}/smartNotes/{id}."
+    },
+    {
+      "path": "data.state",
+      "type": "string",
+      "description": "STARTED while it is being made, ENDED when the meeting is over but the file is not ready, FILE_GENERATED when it is."
+    },
+    {
+      "path": "data.startTime",
+      "type": "string",
+      "description": "RFC 3339."
+    },
+    {
+      "path": "data.endTime",
+      "type": "string",
+      "description": "RFC 3339."
+    },
+    {
+      "path": "data.docsDestination.document",
+      "type": "string",
+      "description": "The Google Docs id holding the notes; google-docs reads it."
+    },
+    {
+      "path": "data.docsDestination.exportUri",
+      "type": "string",
+      "description": "A link a person can open in Docs."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [],
+    "reads": [
+      "name",
+      "state",
+      "startTime",
+      "endTime",
+      "docsDestination"
+    ]
+  }
+}

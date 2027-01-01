@@ -39,11 +39,21 @@ final class GoogleMeetFlow
 {
     /** @var list<class-string> */
     public const EXECUTORS = [
+        ConferenceRecordGetExecutor::class,
         ConferenceRecordListExecutor::class,
+        ParticipantGetExecutor::class,
         ParticipantListExecutor::class,
+        ParticipantSessionListExecutor::class,
+        RecordingGetExecutor::class,
+        RecordingListExecutor::class,
+        SmartNoteGetExecutor::class,
+        SmartNoteListExecutor::class,
         SpaceCreateExecutor::class,
+        SpaceEndConferenceExecutor::class,
         SpaceGetExecutor::class,
+        SpaceUpdateExecutor::class,
         TranscriptEntryListExecutor::class,
+        TranscriptGetExecutor::class,
         TranscriptListExecutor::class,
     ];
 

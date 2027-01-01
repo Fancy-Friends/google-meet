@@ -33,11 +33,21 @@ test("every kind declares what it emits", () => {
 
 test("the registry names are exactly what the manifest says", () => {
   assert.deepEqual(GOOGLE_MEET_KINDS.map((kind) => kind.name), [
+    "@particle-academy/google_meet_conference_record_get",
     "@particle-academy/google_meet_conference_record_list",
+    "@particle-academy/google_meet_participant_get",
     "@particle-academy/google_meet_participant_list",
+    "@particle-academy/google_meet_participant_session_list",
+    "@particle-academy/google_meet_recording_get",
+    "@particle-academy/google_meet_recording_list",
+    "@particle-academy/google_meet_smart_note_get",
+    "@particle-academy/google_meet_smart_note_list",
     "@particle-academy/google_meet_space_create",
+    "@particle-academy/google_meet_space_end_conference",
     "@particle-academy/google_meet_space_get",
+    "@particle-academy/google_meet_space_update",
     "@particle-academy/google_meet_transcript_entry_list",
+    "@particle-academy/google_meet_transcript_get",
     "@particle-academy/google_meet_transcript_list"
   ]);
 });

@@ -84,6 +84,16 @@ The refresh tokens do **not** rotate: the same one is reusable, so a refresh may
 
 ### Actions
 
+#### `conference_record_get` — Get conference record
+
+Read one Meet conference: when it started and ended, and its space.
+
+`GET /conferenceRecords/{conferenceRecordId}` · reads only — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `conferenceRecordId` | yes | The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name). |
+
 #### `conference_record_list` — List conference records
 
 List past conferences, optionally filtered to one space.
@@ -96,6 +106,17 @@ List past conferences, optionally filtered to one space.
 | `pageSize` | no | Records per page. Leave blank for Google's default. |
 | `pageToken` | no | From a previous call's data.nextPageToken. |
 
+#### `participant_get` — Get participant
+
+Read one participant of a Meet conference.
+
+`GET /conferenceRecords/{conferenceRecordId}/participants/{participantId}` · reads only — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `conferenceRecordId` | yes | The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name). |
+| `participantId` | yes | The id after the last slash of a participants/{id} name from participant_list. |
+
 #### `participant_list` — List participants
 
 List who attended a conference.
@@ -106,6 +127,66 @@ List who attended a conference.
 |---|---|---|
 | `conferenceRecordId` | yes | The id from conference_record_list's data.conferenceRecords[].name (conferenceRecords/{id} -- give the id after the slash) or from space_get's data.activeConference.conferenceRecord. |
 | `pageToken` | no | From a previous call's data.nextPageToken. |
+
+#### `participant_session_list` — List participant sessions
+
+List each time one participant joined and left a Meet conference.
+
+`GET /conferenceRecords/{conferenceRecordId}/participants/{participantId}/participantSessions` · reads only — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `conferenceRecordId` | yes | The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name). |
+| `participantId` | yes | The id after the last slash of a participants/{id} name from participant_list. |
+| `filter` | no | Google's filter on start_time and end_time. `end_time IS NULL` is the sessions still open. |
+| `pageSize` | no | How many sessions per page (Google's default 100, at most 250). |
+| `pageToken` | no | nextPageToken from the previous page. Empty for the first. |
+
+#### `recording_get` — Get recording
+
+Read one recording of a Meet conference, and where its file is.
+
+`GET /conferenceRecords/{conferenceRecordId}/recordings/{recordingId}` · reads only — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `conferenceRecordId` | yes | The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name). |
+| `recordingId` | yes | The id after the last slash of a recordings/{id} name from recording_list. |
+
+#### `recording_list` — List recordings
+
+List a Meet conference's recordings.
+
+`GET /conferenceRecords/{conferenceRecordId}/recordings` · reads only — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `conferenceRecordId` | yes | The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name). |
+| `pageSize` | no | How many recordings per page (Google's default 10, at most 100). |
+| `pageToken` | no | nextPageToken from the previous page. Empty for the first. |
+
+#### `smart_note_get` — Get smart note
+
+Read one smart note of a Meet conference, and where its file is.
+
+`GET /conferenceRecords/{conferenceRecordId}/smartNotes/{smartNoteId}` · reads only — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `conferenceRecordId` | yes | The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name). |
+| `smartNoteId` | yes | The id after the last slash of a smartNotes/{id} name from smart_note_list. |
+
+#### `smart_note_list` — List smart notes
+
+List a Meet conference's smart notes.
+
+`GET /conferenceRecords/{conferenceRecordId}/smartNotes` · reads only — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `conferenceRecordId` | yes | The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name). |
+| `pageSize` | no | How many smart notes per page (Google's default 10, at most 100). |
+| `pageToken` | no | nextPageToken from the previous page. Empty for the first. |
 
 #### `space_create` — Create meeting space
 
@@ -118,6 +199,16 @@ Create a new Google Meet space and get its join link.
 | `accessType` | no | OPEN: anyone with the link, no knock. TRUSTED: anyone in your organization, no knock; others knock. RESTRICTED: only people and groups explicitly invited. Leave blank for Google's account default. |
 | `entryPointAccess` | no | ALL: any Meet client (web, mobile, phone dial-in, the calling API). CREATOR_APP_ONLY: only the app that created the space, and only through the Meet REST API and SIP — no phone dial-in and no other Meet client. Leave blank for Google's default (ALL). |
 
+#### `space_end_conference` — End conference
+
+End the conference running in a Meet space this app created, for everyone.
+
+`POST /spaces/{spaceId}:endActiveConference` · idempotent — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `spaceId` | yes | The id after spaces/ in the space's name. |
+
 #### `space_get` — Get meeting space
 
 Read a Meet space's current state, including whether a conference is active right now.
@@ -127,6 +218,17 @@ Read a Meet space's current state, including whether a conference is active righ
 | Input | Required | What it is |
 |---|---|---|
 | `spaceId` | yes | The id from space_create's data.name (spaces/{id} -- give the id after the slash), or the meeting code shown in Meet's own UI. NOT independently spot-checked that the meeting-code form resolves through this exact endpoint; verify with a live call before relying on it. |
+
+#### `space_update` — Update meeting space
+
+Change a Meet space's access, moderation, or automatic recording, transcription and smart notes.
+
+`PATCH /spaces/{spaceId}` · idempotent — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `spaceId` | yes | The id after spaces/ in a space's name, or its meeting code (abc-mnop-xyz). |
+| `space` | yes | The fields to change, as a Space -- e.g. {"config": {"artifactConfig": {"transcriptionConfig": {"autoTranscriptionGeneration": "ON"}}}}. config.accessType is OPEN, TRUSTED or RESTRICTED; config.moderation ON or OFF; each artifactConfig switch ON or OFF. |
 
 #### `transcript_entry_list` — List transcript entries
 
@@ -139,6 +241,17 @@ Read a finished conference's transcript, one utterance per entry.
 | `conferenceRecordId` | yes | The id from conference_record_list's data.conferenceRecords[].name (give the id after conferenceRecords/). |
 | `transcriptId` | yes | The id from transcript_list's data.transcripts[].name (give the id after transcripts/). |
 | `pageToken` | no | From a previous call's data.nextPageToken. |
+
+#### `transcript_get` — Get transcript
+
+Read one transcript of a Meet conference, and where its Google Doc is.
+
+`GET /conferenceRecords/{conferenceRecordId}/transcripts/{transcriptId}` · reads only — safe to replay
+
+| Input | Required | What it is |
+|---|---|---|
+| `conferenceRecordId` | yes | The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name). |
+| `transcriptId` | yes | The id after the last slash of a transcripts/{id} name from transcript_list. |
 
 #### `transcript_list` — List transcripts
 

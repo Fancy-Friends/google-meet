@@ -1,0 +1,24 @@
+{
+  "$comment": "One recording, its file ready.",
+  "operation": "recording_list",
+  "response": {
+    "recordings": [
+      {
+        "name": {
+          "$fake": "id",
+          "prefix": "recordings"
+        },
+        "state": "FILE_GENERATED",
+        "startTime": "2026-09-15T14:00:20.000Z",
+        "endTime": "2026-09-15T14:40:05.000Z",
+        "driveDestination": {
+          "file": {
+            "$fake": "id",
+            "prefix": "file"
+          },
+          "exportUri": "https://drive.google.com/file/d/abcdef123456/view"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$comment": "A transcript whose Docs copy is ready.",
+  "operation": "transcript_get",
+  "response": {
+    "name": {
+      "$fake": "id",
+      "prefix": "transcripts"
+    },
+    "state": "FILE_GENERATED",
+    "startTime": "2026-09-15T14:00:10.000Z",
+    "endTime": "2026-09-15T14:40:05.000Z",
+    "docsDestination": {
+      "document": {
+        "$fake": "id",
+        "prefix": "doc"
+      },
+      "exportUri": "https://docs.google.com/document/d/abcdef123456/view"
+    }
+  }
+}

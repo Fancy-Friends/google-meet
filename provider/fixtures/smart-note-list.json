@@ -1,0 +1,24 @@
+{
+  "$comment": "One smart note, its file ready.",
+  "operation": "smart_note_list",
+  "response": {
+    "smartNotes": [
+      {
+        "name": {
+          "$fake": "id",
+          "prefix": "smartNotes"
+        },
+        "state": "FILE_GENERATED",
+        "startTime": "2026-09-15T14:00:20.000Z",
+        "endTime": "2026-09-15T14:40:05.000Z",
+        "docsDestination": {
+          "document": {
+            "$fake": "id",
+            "prefix": "doc"
+          },
+          "exportUri": "https://docs.google.com/document/d/abcdef123456/view"
+        }
+      }
+    ]
+  }
+}

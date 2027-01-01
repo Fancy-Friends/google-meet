@@ -1,0 +1,98 @@
+{
+  "$comment": "GET /v2/conferenceRecords/{conferenceRecordId}/participants/{participantId} -- the Meet v2 reference, read 2027-01-01. Exactly one of signedinUser, anonymousUser or phoneUser is set; a phone number is partly redacted.",
+  "operation": "participant_get",
+  "kind": "participant_get",
+  "title": "Get participant",
+  "description": "Read one participant of a Meet conference.",
+  "summary": "a conference participant",
+  "icon": "👤",
+  "docs": "https://developers.google.com/workspace/meet/api/reference/rest/v2/conferenceRecords.participants/get",
+  "sideEffects": "none",
+  "request": {
+    "method": "GET",
+    "path": "/conferenceRecords/{conferenceRecordId}/participants/{participantId}",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "conferenceRecordId",
+      "label": "Conference record ID",
+      "required": true,
+      "description": "The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name).",
+      "send": {
+        "in": "path",
+        "as": "conferenceRecordId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "participantId",
+      "label": "Participant ID",
+      "required": true,
+      "description": "The id after the last slash of a participants/{id} name from participant_list.",
+      "send": {
+        "in": "path",
+        "as": "participantId",
+        "value": "string"
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.name",
+      "type": "string",
+      "description": "conferenceRecords/{id}/participants/{id}."
+    },
+    {
+      "path": "data.earliestStartTime",
+      "type": "string",
+      "description": "When they first joined."
+    },
+    {
+      "path": "data.latestEndTime",
+      "type": "string",
+      "description": "When they last left. Absent while they are still in it."
+    },
+    {
+      "path": "data.signedinUser.user",
+      "type": "string",
+      "description": "users/{id}, for a signed-in participant."
+    },
+    {
+      "path": "data.signedinUser.displayName",
+      "type": "string",
+      "description": "Their name."
+    },
+    {
+      "path": "data.anonymousUser.displayName",
+      "type": "string",
+      "description": "The name an anonymous participant typed."
+    },
+    {
+      "path": "data.phoneUser.displayName",
+      "type": "string",
+      "description": "A partly redacted phone number, for a dial-in."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [],
+    "reads": [
+      "name",
+      "earliestStartTime",
+      "latestEndTime",
+      "signedinUser",
+      "anonymousUser",
+      "phoneUser"
+    ]
+  }
+}
