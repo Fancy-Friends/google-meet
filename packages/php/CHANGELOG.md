@@ -12,6 +12,35 @@ derived — somebody has to write what changed — but writing it in the
 provider repo would be a hand-edit that `.weaver.json` flags and the next
 sync destroys.
 
+## [0.4.0] — 2027-01-01
+
+### Added
+
+- **Space settings, participant sessions, recordings, transcripts and smart
+  notes.** This fills the Meet gaps in the owner's 2027-01-01 order. Ten
+  operations:
+  - Spaces:
+    - `space_update`: access, moderation, and automatic recording,
+      transcription and smart notes. Switching these on is how a meeting
+      comes to have artifacts at all.
+    - `space_end_conference`.
+  - Conferences and participants: `conference_record_get`,
+    `participant_get` and `participant_session_list`, with each join and
+    leave.
+  - Artifacts: `recording_list`, `recording_get`, `transcript_get`,
+    `smart_note_list` and `smart_note_get`.
+- **No new scope.** Every addition runs on `meetings.space.created` or
+  `meetings.space.readonly`. Recording bytes live in Drive behind a
+  RESTRICTED scope, so these operations return the Drive file id and a link,
+  not the file.
+
+**Consumer action:** none.
+
+**Not yet:** triggers (conference started or ended; recording, transcript and
+smart notes ready). They arrive through the Workspace Events API on a second
+Google host, and the vocabulary cannot yet point one operation at a different
+host.
+
 ## [0.3.2] — 2026-11-14
 
 ### Added

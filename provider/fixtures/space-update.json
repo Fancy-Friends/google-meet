@@ -1,0 +1,28 @@
+{
+  "$comment": "A space with transcription switched on.",
+  "operation": "space_update",
+  "response": {
+    "name": {
+      "$fake": "id",
+      "prefix": "spaces"
+    },
+    "meetingUri": "https://meet.google.com/abc-mnop-xyz",
+    "meetingCode": "abc-mnop-xyz",
+    "config": {
+      "accessType": "TRUSTED",
+      "entryPointAccess": "ALL",
+      "moderation": "OFF",
+      "artifactConfig": {
+        "recordingConfig": {
+          "autoRecordingGeneration": "OFF"
+        },
+        "transcriptionConfig": {
+          "autoTranscriptionGeneration": "ON"
+        },
+        "smartNotesConfig": {
+          "autoSmartNotesGeneration": "OFF"
+        }
+      }
+    }
+  }
+}

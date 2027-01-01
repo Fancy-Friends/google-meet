@@ -25,6 +25,20 @@ import { fakeRequest } from "@particle-academy/fancy-connector-core";
 
 import { googleMeetFaker } from "../src/faker.js";
 
+test("conference_record_get fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("conference_record_get", fakeRequest("google_meet", "conference_record_get", config));
+
+  assert.deepEqual(faked, {
+    "name": "conferenceRecords_fake_8577228645dd",
+    "startTime": "2026-09-15T14:00:02.000Z",
+    "endTime": "2026-09-15T14:40:10.000Z",
+    "expireTime": "2026-10-15T14:40:10.000Z",
+    "space": "spaces_fake_0ea221501b88"
+  });
+});
+
 test("conference_record_list fakes the shape Google Meet publishes", () => {
   const config = {};
 
@@ -40,6 +54,22 @@ test("conference_record_list fakes the shape Google Meet publishes", () => {
         "space": "spaces/abc123def456"
       }
     ]
+  });
+});
+
+test("participant_get fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("participant_get", fakeRequest("google_meet", "participant_get", config));
+
+  assert.deepEqual(faked, {
+    "name": "participants_fake_3f1f699f97b0",
+    "earliestStartTime": "2026-09-15T14:00:05.000Z",
+    "latestEndTime": "2026-09-15T14:40:01.000Z",
+    "signedinUser": {
+      "user": "users_fake_b937380b98f8",
+      "displayName": "Ada Lovelace"
+    }
   });
 });
 
@@ -79,6 +109,103 @@ test("participant_list fakes the shape Google Meet publishes", () => {
   });
 });
 
+test("participant_session_list fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("participant_session_list", fakeRequest("google_meet", "participant_session_list", config));
+
+  assert.deepEqual(faked, {
+    "participantSessions": [
+      {
+        "name": "participantSessions_fake_1f353c7fafea",
+        "startTime": "2026-09-15T14:12:30.000Z",
+        "endTime": "2026-09-15T14:40:01.000Z"
+      },
+      {
+        "name": "participantSessions_fake_13b1c1f15a71",
+        "startTime": "2026-09-15T14:00:05.000Z",
+        "endTime": "2026-09-15T14:11:58.000Z"
+      }
+    ]
+  });
+});
+
+test("recording_get fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("recording_get", fakeRequest("google_meet", "recording_get", config));
+
+  assert.deepEqual(faked, {
+    "name": "recordings_fake_82686d2a7660",
+    "state": "FILE_GENERATED",
+    "startTime": "2026-09-15T14:00:20.000Z",
+    "endTime": "2026-09-15T14:40:05.000Z",
+    "driveDestination": {
+      "file": "file_fake_7138e248c34b",
+      "exportUri": "https://drive.google.com/file/d/abcdef123456/view"
+    }
+  });
+});
+
+test("recording_list fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("recording_list", fakeRequest("google_meet", "recording_list", config));
+
+  assert.deepEqual(faked, {
+    "recordings": [
+      {
+        "name": "recordings_fake_80a3a63678c6",
+        "state": "FILE_GENERATED",
+        "startTime": "2026-09-15T14:00:20.000Z",
+        "endTime": "2026-09-15T14:40:05.000Z",
+        "driveDestination": {
+          "file": "file_fake_c19f6ccfacd5",
+          "exportUri": "https://drive.google.com/file/d/abcdef123456/view"
+        }
+      }
+    ]
+  });
+});
+
+test("smart_note_get fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("smart_note_get", fakeRequest("google_meet", "smart_note_get", config));
+
+  assert.deepEqual(faked, {
+    "name": "smartNotes_fake_62b487c8bbf2",
+    "state": "FILE_GENERATED",
+    "startTime": "2026-09-15T14:00:20.000Z",
+    "endTime": "2026-09-15T14:40:05.000Z",
+    "docsDestination": {
+      "document": "doc_fake_0d64004520f0",
+      "exportUri": "https://docs.google.com/document/d/abcdef123456/view"
+    }
+  });
+});
+
+test("smart_note_list fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("smart_note_list", fakeRequest("google_meet", "smart_note_list", config));
+
+  assert.deepEqual(faked, {
+    "smartNotes": [
+      {
+        "name": "smartNotes_fake_84074b8ec3a1",
+        "state": "FILE_GENERATED",
+        "startTime": "2026-09-15T14:00:20.000Z",
+        "endTime": "2026-09-15T14:40:05.000Z",
+        "docsDestination": {
+          "document": "doc_fake_faaab47c2889",
+          "exportUri": "https://docs.google.com/document/d/abcdef123456/view"
+        }
+      }
+    ]
+  });
+});
+
 test("space_create fakes the shape Google Meet publishes", () => {
   const config = {};
 
@@ -93,6 +220,14 @@ test("space_create fakes the shape Google Meet publishes", () => {
       "entryPointAccess": "ALL"
     }
   });
+});
+
+test("space_end_conference fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("space_end_conference", fakeRequest("google_meet", "space_end_conference", config));
+
+  assert.deepEqual(faked, {});
 });
 
 test("space_get fakes the shape Google Meet publishes", () => {
@@ -110,6 +245,34 @@ test("space_get fakes the shape Google Meet publishes", () => {
     },
     "activeConference": {
       "conferenceRecord": "conferenceRecords_fake_495225bbb14d"
+    }
+  });
+});
+
+test("space_update fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("space_update", fakeRequest("google_meet", "space_update", config));
+
+  assert.deepEqual(faked, {
+    "name": "spaces_fake_994be5c25b89",
+    "meetingUri": "https://meet.google.com/abc-mnop-xyz",
+    "meetingCode": "abc-mnop-xyz",
+    "config": {
+      "accessType": "TRUSTED",
+      "entryPointAccess": "ALL",
+      "moderation": "OFF",
+      "artifactConfig": {
+        "recordingConfig": {
+          "autoRecordingGeneration": "OFF"
+        },
+        "transcriptionConfig": {
+          "autoTranscriptionGeneration": "ON"
+        },
+        "smartNotesConfig": {
+          "autoSmartNotesGeneration": "OFF"
+        }
+      }
     }
   });
 });
@@ -138,6 +301,23 @@ test("transcript_entry_list fakes the shape Google Meet publishes", () => {
         "endTime": "2026-09-15T14:00:19.000Z"
       }
     ]
+  });
+});
+
+test("transcript_get fakes the shape Google Meet publishes", () => {
+  const config = {};
+
+  const faked = googleMeetFaker("transcript_get", fakeRequest("google_meet", "transcript_get", config));
+
+  assert.deepEqual(faked, {
+    "name": "transcripts_fake_8d05746752b9",
+    "state": "FILE_GENERATED",
+    "startTime": "2026-09-15T14:00:10.000Z",
+    "endTime": "2026-09-15T14:40:05.000Z",
+    "docsDestination": {
+      "document": "doc_fake_e4ac1be39dd9",
+      "exportUri": "https://docs.google.com/document/d/abcdef123456/view"
+    }
   });
 });
 

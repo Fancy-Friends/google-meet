@@ -1,0 +1,100 @@
+{
+  "$comment": "PATCH /v2/spaces/{spaceId} -- the Meet v2 reference (spaces.patch), read 2027-01-01. The body is a Space; with NO updateMask Google updates every field the body carries and leaves the rest alone, which is why no mask is sent -- '*' would BLANK every field left out. Scope meetings.space.created for a space this app made; meetings.space.settings (non-sensitive) also reaches spaces made by Calendar and other apps. The artifact settings turn automatic recording, transcription and smart notes on or off for the space -- how a meeting made elsewhere comes to have a transcript at all.",
+  "operation": "space_update",
+  "kind": "space_update",
+  "title": "Update meeting space",
+  "description": "Change a Meet space's access, moderation, or automatic recording, transcription and smart notes.",
+  "summary": "update a Meet space",
+  "icon": "⚙️",
+  "docs": "https://developers.google.com/workspace/meet/api/reference/rest/v2/spaces/patch",
+  "sideEffects": "idempotent",
+  "$sideEffectsComment": "A PATCH writes the same values on a retry.",
+  "request": {
+    "method": "PATCH",
+    "path": "/spaces/{spaceId}",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "spaceId",
+      "label": "Space ID",
+      "required": true,
+      "description": "The id after spaces/ in a space's name, or its meeting code (abc-mnop-xyz).",
+      "send": {
+        "in": "path",
+        "as": "spaceId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "json",
+      "key": "space",
+      "label": "Changes",
+      "required": true,
+      "description": "The fields to change, as a Space -- e.g. {\"config\": {\"artifactConfig\": {\"transcriptionConfig\": {\"autoTranscriptionGeneration\": \"ON\"}}}}. config.accessType is OPEN, TRUSTED or RESTRICTED; config.moderation ON or OFF; each artifactConfig switch ON or OFF.",
+      "send": {
+        "as": "space",
+        "value": "json",
+        "spread": true
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.name",
+      "type": "string",
+      "description": "spaces/{id}."
+    },
+    {
+      "path": "data.meetingUri",
+      "type": "string",
+      "description": "The join link."
+    },
+    {
+      "path": "data.config.accessType",
+      "type": "string",
+      "description": "OPEN, TRUSTED or RESTRICTED."
+    },
+    {
+      "path": "data.config.moderation",
+      "type": "string",
+      "description": "ON or OFF."
+    },
+    {
+      "path": "data.config.artifactConfig.recordingConfig.autoRecordingGeneration",
+      "type": "string",
+      "description": "ON or OFF."
+    },
+    {
+      "path": "data.config.artifactConfig.transcriptionConfig.autoTranscriptionGeneration",
+      "type": "string",
+      "description": "ON or OFF."
+    },
+    {
+      "path": "data.config.artifactConfig.smartNotesConfig.autoSmartNotesGeneration",
+      "type": "string",
+      "description": "ON or OFF."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [
+      "space"
+    ],
+    "reads": [
+      "name",
+      "meetingUri",
+      "meetingCode",
+      "config",
+      "activeConference"
+    ]
+  }
+}

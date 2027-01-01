@@ -43,6 +43,17 @@ console.log(`  ok   resolved from ${resolved}`);
 
 const GOLDENS = [
   {
+    "operation": "conference_record_get",
+    "config": {},
+    "expected": {
+      "name": "conferenceRecords_fake_8577228645dd",
+      "startTime": "2026-09-15T14:00:02.000Z",
+      "endTime": "2026-09-15T14:40:10.000Z",
+      "expireTime": "2026-10-15T14:40:10.000Z",
+      "space": "spaces_fake_0ea221501b88"
+    }
+  },
+  {
     "operation": "conference_record_list",
     "config": {},
     "expected": {
@@ -55,6 +66,19 @@ const GOLDENS = [
           "space": "spaces/abc123def456"
         }
       ]
+    }
+  },
+  {
+    "operation": "participant_get",
+    "config": {},
+    "expected": {
+      "name": "participants_fake_3f1f699f97b0",
+      "earliestStartTime": "2026-09-15T14:00:05.000Z",
+      "latestEndTime": "2026-09-15T14:40:01.000Z",
+      "signedinUser": {
+        "user": "users_fake_b937380b98f8",
+        "displayName": "Ada Lovelace"
+      }
     }
   },
   {
@@ -91,6 +115,88 @@ const GOLDENS = [
     }
   },
   {
+    "operation": "participant_session_list",
+    "config": {},
+    "expected": {
+      "participantSessions": [
+        {
+          "name": "participantSessions_fake_1f353c7fafea",
+          "startTime": "2026-09-15T14:12:30.000Z",
+          "endTime": "2026-09-15T14:40:01.000Z"
+        },
+        {
+          "name": "participantSessions_fake_13b1c1f15a71",
+          "startTime": "2026-09-15T14:00:05.000Z",
+          "endTime": "2026-09-15T14:11:58.000Z"
+        }
+      ]
+    }
+  },
+  {
+    "operation": "recording_get",
+    "config": {},
+    "expected": {
+      "name": "recordings_fake_82686d2a7660",
+      "state": "FILE_GENERATED",
+      "startTime": "2026-09-15T14:00:20.000Z",
+      "endTime": "2026-09-15T14:40:05.000Z",
+      "driveDestination": {
+        "file": "file_fake_7138e248c34b",
+        "exportUri": "https://drive.google.com/file/d/abcdef123456/view"
+      }
+    }
+  },
+  {
+    "operation": "recording_list",
+    "config": {},
+    "expected": {
+      "recordings": [
+        {
+          "name": "recordings_fake_80a3a63678c6",
+          "state": "FILE_GENERATED",
+          "startTime": "2026-09-15T14:00:20.000Z",
+          "endTime": "2026-09-15T14:40:05.000Z",
+          "driveDestination": {
+            "file": "file_fake_c19f6ccfacd5",
+            "exportUri": "https://drive.google.com/file/d/abcdef123456/view"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "operation": "smart_note_get",
+    "config": {},
+    "expected": {
+      "name": "smartNotes_fake_62b487c8bbf2",
+      "state": "FILE_GENERATED",
+      "startTime": "2026-09-15T14:00:20.000Z",
+      "endTime": "2026-09-15T14:40:05.000Z",
+      "docsDestination": {
+        "document": "doc_fake_0d64004520f0",
+        "exportUri": "https://docs.google.com/document/d/abcdef123456/view"
+      }
+    }
+  },
+  {
+    "operation": "smart_note_list",
+    "config": {},
+    "expected": {
+      "smartNotes": [
+        {
+          "name": "smartNotes_fake_84074b8ec3a1",
+          "state": "FILE_GENERATED",
+          "startTime": "2026-09-15T14:00:20.000Z",
+          "endTime": "2026-09-15T14:40:05.000Z",
+          "docsDestination": {
+            "document": "doc_fake_faaab47c2889",
+            "exportUri": "https://docs.google.com/document/d/abcdef123456/view"
+          }
+        }
+      ]
+    }
+  },
+  {
     "operation": "space_create",
     "config": {},
     "expected": {
@@ -102,6 +208,11 @@ const GOLDENS = [
         "entryPointAccess": "ALL"
       }
     }
+  },
+  {
+    "operation": "space_end_conference",
+    "config": {},
+    "expected": {}
   },
   {
     "operation": "space_get",
@@ -116,6 +227,31 @@ const GOLDENS = [
       },
       "activeConference": {
         "conferenceRecord": "conferenceRecords_fake_495225bbb14d"
+      }
+    }
+  },
+  {
+    "operation": "space_update",
+    "config": {},
+    "expected": {
+      "name": "spaces_fake_994be5c25b89",
+      "meetingUri": "https://meet.google.com/abc-mnop-xyz",
+      "meetingCode": "abc-mnop-xyz",
+      "config": {
+        "accessType": "TRUSTED",
+        "entryPointAccess": "ALL",
+        "moderation": "OFF",
+        "artifactConfig": {
+          "recordingConfig": {
+            "autoRecordingGeneration": "OFF"
+          },
+          "transcriptionConfig": {
+            "autoTranscriptionGeneration": "ON"
+          },
+          "smartNotesConfig": {
+            "autoSmartNotesGeneration": "OFF"
+          }
+        }
       }
     }
   },
@@ -141,6 +277,20 @@ const GOLDENS = [
           "endTime": "2026-09-15T14:00:19.000Z"
         }
       ]
+    }
+  },
+  {
+    "operation": "transcript_get",
+    "config": {},
+    "expected": {
+      "name": "transcripts_fake_8d05746752b9",
+      "state": "FILE_GENERATED",
+      "startTime": "2026-09-15T14:00:10.000Z",
+      "endTime": "2026-09-15T14:40:05.000Z",
+      "docsDestination": {
+        "document": "doc_fake_e4ac1be39dd9",
+        "exportUri": "https://docs.google.com/document/d/abcdef123456/view"
+      }
     }
   },
   {
@@ -176,7 +326,7 @@ for (const { operation, config, expected } of GOLDENS) {
 
 // The ui package is a separate tarball, and js depends on it by its
 // published name — so this also proves that dependency resolves.
-assert.equal(GOOGLE_MEET_KINDS.length, 6);
+assert.equal(GOOGLE_MEET_KINDS.length, 16);
 for (const kind of GOOGLE_MEET_KINDS) {
   const keys = kind.configSchema.map((field) => field.key);
   assert.equal(keys[0], "connection");

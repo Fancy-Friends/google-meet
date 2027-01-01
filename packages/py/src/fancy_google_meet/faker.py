@@ -36,6 +36,16 @@ def _as_number(value: Any) -> float | None:
         return None
 
 
+def _conference_record_get(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {
+        "name": fake.id("conferenceRecords"),
+        "startTime": "2026-09-15T14:00:02.000Z",
+        "endTime": "2026-09-15T14:40:10.000Z",
+        "expireTime": "2026-10-15T14:40:10.000Z",
+        "space": fake.id("spaces"),
+    }
+
+
 def _conference_record_list(config: dict[str, Any], fake: FakeValues) -> Any:
     return {
         "conferenceRecords": [
@@ -47,6 +57,18 @@ def _conference_record_list(config: dict[str, Any], fake: FakeValues) -> Any:
                 "space": "spaces/abc123def456",
             },
         ],
+    }
+
+
+def _participant_get(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {
+        "name": fake.id("participants"),
+        "earliestStartTime": "2026-09-15T14:00:05.000Z",
+        "latestEndTime": "2026-09-15T14:40:01.000Z",
+        "signedinUser": {
+            "user": fake.id("users"),
+            "displayName": "Ada Lovelace",
+        },
     }
 
 
@@ -82,6 +104,83 @@ def _participant_list(config: dict[str, Any], fake: FakeValues) -> Any:
     }
 
 
+def _participant_session_list(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {
+        "participantSessions": [
+            {
+                "name": fake.id("participantSessions"),
+                "startTime": "2026-09-15T14:12:30.000Z",
+                "endTime": "2026-09-15T14:40:01.000Z",
+            },
+            {
+                "name": fake.id("participantSessions"),
+                "startTime": "2026-09-15T14:00:05.000Z",
+                "endTime": "2026-09-15T14:11:58.000Z",
+            },
+        ],
+    }
+
+
+def _recording_get(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {
+        "name": fake.id("recordings"),
+        "state": "FILE_GENERATED",
+        "startTime": "2026-09-15T14:00:20.000Z",
+        "endTime": "2026-09-15T14:40:05.000Z",
+        "driveDestination": {
+            "file": fake.id("file"),
+            "exportUri": "https://drive.google.com/file/d/abcdef123456/view",
+        },
+    }
+
+
+def _recording_list(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {
+        "recordings": [
+            {
+                "name": fake.id("recordings"),
+                "state": "FILE_GENERATED",
+                "startTime": "2026-09-15T14:00:20.000Z",
+                "endTime": "2026-09-15T14:40:05.000Z",
+                "driveDestination": {
+                    "file": fake.id("file"),
+                    "exportUri": "https://drive.google.com/file/d/abcdef123456/view",
+                },
+            },
+        ],
+    }
+
+
+def _smart_note_get(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {
+        "name": fake.id("smartNotes"),
+        "state": "FILE_GENERATED",
+        "startTime": "2026-09-15T14:00:20.000Z",
+        "endTime": "2026-09-15T14:40:05.000Z",
+        "docsDestination": {
+            "document": fake.id("doc"),
+            "exportUri": "https://docs.google.com/document/d/abcdef123456/view",
+        },
+    }
+
+
+def _smart_note_list(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {
+        "smartNotes": [
+            {
+                "name": fake.id("smartNotes"),
+                "state": "FILE_GENERATED",
+                "startTime": "2026-09-15T14:00:20.000Z",
+                "endTime": "2026-09-15T14:40:05.000Z",
+                "docsDestination": {
+                    "document": fake.id("doc"),
+                    "exportUri": "https://docs.google.com/document/d/abcdef123456/view",
+                },
+            },
+        ],
+    }
+
+
 def _space_create(config: dict[str, Any], fake: FakeValues) -> Any:
     return {
         "name": fake.id("spaces"),
@@ -102,6 +201,10 @@ def _space_create(config: dict[str, Any], fake: FakeValues) -> Any:
     }
 
 
+def _space_end_conference(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {}
+
+
 def _space_get(config: dict[str, Any], fake: FakeValues) -> Any:
     return {
         "name": (
@@ -117,6 +220,30 @@ def _space_get(config: dict[str, Any], fake: FakeValues) -> Any:
         },
         "activeConference": {
             "conferenceRecord": fake.id("conferenceRecords"),
+        },
+    }
+
+
+def _space_update(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {
+        "name": fake.id("spaces"),
+        "meetingUri": "https://meet.google.com/abc-mnop-xyz",
+        "meetingCode": "abc-mnop-xyz",
+        "config": {
+            "accessType": "TRUSTED",
+            "entryPointAccess": "ALL",
+            "moderation": "OFF",
+            "artifactConfig": {
+                "recordingConfig": {
+                    "autoRecordingGeneration": "OFF",
+                },
+                "transcriptionConfig": {
+                    "autoTranscriptionGeneration": "ON",
+                },
+                "smartNotesConfig": {
+                    "autoSmartNotesGeneration": "OFF",
+                },
+            },
         },
     }
 
@@ -144,6 +271,19 @@ def _transcript_entry_list(config: dict[str, Any], fake: FakeValues) -> Any:
     }
 
 
+def _transcript_get(config: dict[str, Any], fake: FakeValues) -> Any:
+    return {
+        "name": fake.id("transcripts"),
+        "state": "FILE_GENERATED",
+        "startTime": "2026-09-15T14:00:10.000Z",
+        "endTime": "2026-09-15T14:40:05.000Z",
+        "docsDestination": {
+            "document": fake.id("doc"),
+            "exportUri": "https://docs.google.com/document/d/abcdef123456/view",
+        },
+    }
+
+
 def _transcript_list(config: dict[str, Any], fake: FakeValues) -> Any:
     return {
         "transcripts": [
@@ -166,20 +306,50 @@ def respond(operation: str, request: dict[str, Any]) -> Any:
     config: dict[str, Any] = request.get("config") or {}
     fake: FakeValues = request["fake"]
 
+    if operation == "conference_record_get":
+        return _conference_record_get(config, fake)
+
     if operation == "conference_record_list":
         return _conference_record_list(config, fake)
+
+    if operation == "participant_get":
+        return _participant_get(config, fake)
 
     if operation == "participant_list":
         return _participant_list(config, fake)
 
+    if operation == "participant_session_list":
+        return _participant_session_list(config, fake)
+
+    if operation == "recording_get":
+        return _recording_get(config, fake)
+
+    if operation == "recording_list":
+        return _recording_list(config, fake)
+
+    if operation == "smart_note_get":
+        return _smart_note_get(config, fake)
+
+    if operation == "smart_note_list":
+        return _smart_note_list(config, fake)
+
     if operation == "space_create":
         return _space_create(config, fake)
+
+    if operation == "space_end_conference":
+        return _space_end_conference(config, fake)
 
     if operation == "space_get":
         return _space_get(config, fake)
 
+    if operation == "space_update":
+        return _space_update(config, fake)
+
     if operation == "transcript_entry_list":
         return _transcript_entry_list(config, fake)
+
+    if operation == "transcript_get":
+        return _transcript_get(config, fake)
 
     if operation == "transcript_list":
         return _transcript_list(config, fake)

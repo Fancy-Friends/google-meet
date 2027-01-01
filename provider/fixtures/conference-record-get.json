@@ -1,0 +1,17 @@
+{
+  "$comment": "A finished conference.",
+  "operation": "conference_record_get",
+  "response": {
+    "name": {
+      "$fake": "id",
+      "prefix": "conferenceRecords"
+    },
+    "startTime": "2026-09-15T14:00:02.000Z",
+    "endTime": "2026-09-15T14:40:10.000Z",
+    "expireTime": "2026-10-15T14:40:10.000Z",
+    "space": {
+      "$fake": "id",
+      "prefix": "spaces"
+    }
+  }
+}

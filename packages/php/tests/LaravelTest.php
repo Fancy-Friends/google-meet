@@ -24,18 +24,16 @@ it('registers through its service provider and merges its config', function () {
     expect(config('connectors.google-meet.credentials'))->toBeArray();
 });
 
-it('fakes conference_record_list and records it for assertSent', function () {
+it('fakes conference_record_get and records it for assertSent', function () {
     TestApp::boot();
     GoogleMeet::fake();
     $config = [
-        'filter' => 'example-filter',
-        'pageSize' => 100,
-        'pageToken' => 'example-pageToken',
+        'conferenceRecordId' => 'example-conferenceRecordId',
     ];
-    $result = GoogleMeet::call('conference_record_list', $config);
+    $result = GoogleMeet::call('conference_record_get', $config);
 
     expect($result->mode->value)->toBe('fake');
-    GoogleMeet::assertSent('conference_record_list', fn (array $sent): bool => $sent == $config);
+    GoogleMeet::assertSent('conference_record_get', fn (array $sent): bool => $sent == $config);
     GoogleMeet::assertNotSent('no_such_operation');
     GoogleMeet::assertSentCount(1);
 });

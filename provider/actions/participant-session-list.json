@@ -1,0 +1,112 @@
+{
+  "$comment": "GET /v2/conferenceRecords/{conferenceRecordId}/participants/{participantId}/participantSessions -- the Meet v2 reference, read 2027-01-01. One session per join, NEWEST first; pageSize at most 250. filter works on start_time and end_time -- `end_time IS NULL` lists the sessions still open.",
+  "operation": "participant_session_list",
+  "kind": "participant_session_list",
+  "title": "List participant sessions",
+  "description": "List each time one participant joined and left a Meet conference.",
+  "summary": "a participant's sessions",
+  "icon": "⏱️",
+  "docs": "https://developers.google.com/workspace/meet/api/reference/rest/v2/conferenceRecords.participants.participantSessions/list",
+  "sideEffects": "none",
+  "request": {
+    "method": "GET",
+    "path": "/conferenceRecords/{conferenceRecordId}/participants/{participantId}/participantSessions",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "conferenceRecordId",
+      "label": "Conference record ID",
+      "required": true,
+      "description": "The id after the last slash of a conferenceRecords/{id} name (conference_record_list, or a trigger's conferenceRecord.name).",
+      "send": {
+        "in": "path",
+        "as": "conferenceRecordId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "participantId",
+      "label": "Participant ID",
+      "required": true,
+      "description": "The id after the last slash of a participants/{id} name from participant_list.",
+      "send": {
+        "in": "path",
+        "as": "participantId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "filter",
+      "label": "Filter",
+      "placeholder": "end_time IS NULL",
+      "description": "Google's filter on start_time and end_time. `end_time IS NULL` is the sessions still open.",
+      "send": {
+        "in": "query",
+        "as": "filter",
+        "value": "string",
+        "omitEmpty": true
+      }
+    },
+    {
+      "type": "number",
+      "key": "pageSize",
+      "label": "Page size",
+      "min": 1,
+      "max": 250,
+      "description": "How many sessions per page (Google's default 100, at most 250).",
+      "send": {
+        "in": "query",
+        "as": "pageSize",
+        "value": "integer",
+        "omitEmpty": true
+      }
+    },
+    {
+      "type": "text",
+      "key": "pageToken",
+      "label": "Page token",
+      "description": "nextPageToken from the previous page. Empty for the first.",
+      "send": {
+        "in": "query",
+        "as": "pageToken",
+        "value": "string",
+        "omitEmpty": true
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.participantSessions",
+      "type": "array",
+      "description": "Each join: name, startTime, and endTime (absent while still joined). Newest first."
+    },
+    {
+      "path": "data.nextPageToken",
+      "type": "string",
+      "description": "Present when there is another page."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [
+      "filter",
+      "pageSize",
+      "pageToken"
+    ],
+    "reads": [
+      "participantSessions",
+      "nextPageToken"
+    ]
+  }
+}

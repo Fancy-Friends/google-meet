@@ -1,0 +1,19 @@
+{
+  "$comment": "A signed-in participant.",
+  "operation": "participant_get",
+  "response": {
+    "name": {
+      "$fake": "id",
+      "prefix": "participants"
+    },
+    "earliestStartTime": "2026-09-15T14:00:05.000Z",
+    "latestEndTime": "2026-09-15T14:40:01.000Z",
+    "signedinUser": {
+      "user": {
+        "$fake": "id",
+        "prefix": "users"
+      },
+      "displayName": "Ada Lovelace"
+    }
+  }
+}

@@ -4,11 +4,21 @@ declare(strict_types=1);
 
 namespace ParticleAcademy\GoogleMeet\Laravel;
 
+use ParticleAcademy\GoogleMeet\Actions\ConferenceRecordGet;
 use ParticleAcademy\GoogleMeet\Actions\ConferenceRecordList;
+use ParticleAcademy\GoogleMeet\Actions\ParticipantGet;
 use ParticleAcademy\GoogleMeet\Actions\ParticipantList;
+use ParticleAcademy\GoogleMeet\Actions\ParticipantSessionList;
+use ParticleAcademy\GoogleMeet\Actions\RecordingGet;
+use ParticleAcademy\GoogleMeet\Actions\RecordingList;
+use ParticleAcademy\GoogleMeet\Actions\SmartNoteGet;
+use ParticleAcademy\GoogleMeet\Actions\SmartNoteList;
 use ParticleAcademy\GoogleMeet\Actions\SpaceCreate;
+use ParticleAcademy\GoogleMeet\Actions\SpaceEndConference;
 use ParticleAcademy\GoogleMeet\Actions\SpaceGet;
+use ParticleAcademy\GoogleMeet\Actions\SpaceUpdate;
 use ParticleAcademy\GoogleMeet\Actions\TranscriptEntryList;
+use ParticleAcademy\GoogleMeet\Actions\TranscriptGet;
 use ParticleAcademy\GoogleMeet\Actions\TranscriptList;
 use ParticleAcademy\GoogleMeet\GoogleMeet;
 use InvalidArgumentException;
@@ -53,14 +63,48 @@ class GoogleMeetClient
         );
 
         return match ($operation) {
+            ConferenceRecordGet::OPERATION => $this->conferenceRecordGet($config, $input, $idempotencyKey, $credentials, $transport),
             ConferenceRecordList::OPERATION => $this->conferenceRecordList($config, $input, $idempotencyKey, $credentials, $transport),
+            ParticipantGet::OPERATION => $this->participantGet($config, $input, $idempotencyKey, $credentials, $transport),
             ParticipantList::OPERATION => $this->participantList($config, $input, $idempotencyKey, $credentials, $transport),
+            ParticipantSessionList::OPERATION => $this->participantSessionList($config, $input, $idempotencyKey, $credentials, $transport),
+            RecordingGet::OPERATION => $this->recordingGet($config, $input, $idempotencyKey, $credentials, $transport),
+            RecordingList::OPERATION => $this->recordingList($config, $input, $idempotencyKey, $credentials, $transport),
+            SmartNoteGet::OPERATION => $this->smartNoteGet($config, $input, $idempotencyKey, $credentials, $transport),
+            SmartNoteList::OPERATION => $this->smartNoteList($config, $input, $idempotencyKey, $credentials, $transport),
             SpaceCreate::OPERATION => $this->spaceCreate($config, $input, $idempotencyKey, $credentials, $transport),
+            SpaceEndConference::OPERATION => $this->spaceEndConference($config, $input, $idempotencyKey, $credentials, $transport),
             SpaceGet::OPERATION => $this->spaceGet($config, $input, $idempotencyKey, $credentials, $transport),
+            SpaceUpdate::OPERATION => $this->spaceUpdate($config, $input, $idempotencyKey, $credentials, $transport),
             TranscriptEntryList::OPERATION => $this->transcriptEntryList($config, $input, $idempotencyKey, $credentials, $transport),
+            TranscriptGet::OPERATION => $this->transcriptGet($config, $input, $idempotencyKey, $credentials, $transport),
             TranscriptList::OPERATION => $this->transcriptList($config, $input, $idempotencyKey, $credentials, $transport),
             default => throw new InvalidArgumentException('google_meet: '.$operation.' is not an action of this connector.'),
         };
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function conferenceRecordGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            ConferenceRecordGet::OPERATION,
+            $config,
+            [
+                'method' => ConferenceRecordGet::METHOD,
+                'path' => ConferenceRecordGet::path($config),
+                'query' => ConferenceRecordGet::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
     }
 
     /**
@@ -78,6 +122,30 @@ class GoogleMeetClient
                 'method' => ConferenceRecordList::METHOD,
                 'path' => ConferenceRecordList::PATH,
                 'query' => ConferenceRecordList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function participantGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            ParticipantGet::OPERATION,
+            $config,
+            [
+                'method' => ParticipantGet::METHOD,
+                'path' => ParticipantGet::path($config),
+                'query' => ParticipantGet::body($config),
             ],
             $input,
             credentials: $credentials === [] ? null : $credentials,
@@ -115,6 +183,126 @@ class GoogleMeetClient
      * @param  array<string,mixed>  $config
      * @param  array<string,string>  $credentials
      */
+    private function participantSessionList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            ParticipantSessionList::OPERATION,
+            $config,
+            [
+                'method' => ParticipantSessionList::METHOD,
+                'path' => ParticipantSessionList::path($config),
+                'query' => ParticipantSessionList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function recordingGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            RecordingGet::OPERATION,
+            $config,
+            [
+                'method' => RecordingGet::METHOD,
+                'path' => RecordingGet::path($config),
+                'query' => RecordingGet::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function recordingList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            RecordingList::OPERATION,
+            $config,
+            [
+                'method' => RecordingList::METHOD,
+                'path' => RecordingList::path($config),
+                'query' => RecordingList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function smartNoteGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            SmartNoteGet::OPERATION,
+            $config,
+            [
+                'method' => SmartNoteGet::METHOD,
+                'path' => SmartNoteGet::path($config),
+                'query' => SmartNoteGet::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function smartNoteList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            SmartNoteList::OPERATION,
+            $config,
+            [
+                'method' => SmartNoteList::METHOD,
+                'path' => SmartNoteList::path($config),
+                'query' => SmartNoteList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
     private function spaceCreate(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
     {
         unset($idempotencyKey);
@@ -126,6 +314,30 @@ class GoogleMeetClient
                 'method' => SpaceCreate::METHOD,
                 'path' => SpaceCreate::PATH,
                 'json' => SpaceCreate::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function spaceEndConference(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            SpaceEndConference::OPERATION,
+            $config,
+            [
+                'method' => SpaceEndConference::METHOD,
+                'path' => SpaceEndConference::path($config),
+                'json' => SpaceEndConference::body($config),
             ],
             $input,
             credentials: $credentials === [] ? null : $credentials,
@@ -163,6 +375,30 @@ class GoogleMeetClient
      * @param  array<string,mixed>  $config
      * @param  array<string,string>  $credentials
      */
+    private function spaceUpdate(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            SpaceUpdate::OPERATION,
+            $config,
+            [
+                'method' => SpaceUpdate::METHOD,
+                'path' => SpaceUpdate::path($config),
+                'json' => SpaceUpdate::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
     private function transcriptEntryList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
     {
         unset($idempotencyKey);
@@ -174,6 +410,30 @@ class GoogleMeetClient
                 'method' => TranscriptEntryList::METHOD,
                 'path' => TranscriptEntryList::path($config),
                 'query' => TranscriptEntryList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function transcriptGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            GoogleMeet::descriptor(),
+            TranscriptGet::OPERATION,
+            $config,
+            [
+                'method' => TranscriptGet::METHOD,
+                'path' => TranscriptGet::path($config),
+                'query' => TranscriptGet::body($config),
             ],
             $input,
             credentials: $credentials === [] ? null : $credentials,
