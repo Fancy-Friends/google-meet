@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ParticleAcademy\GoogleMeet\Laravel;
 
+use ParticleAcademy\GoogleMeet\GoogleMeetClient;
 use Illuminate\Support\Facades\Facade;
 use ParticleAcademy\Connectors\ConnectorResult;
 
@@ -13,10 +14,27 @@ use ParticleAcademy\Connectors\ConnectorResult;
  */
 
 /**
- * Google Meet, the Laravel way: GoogleMeet::call('<operation>', [...]) runs an action, and
- * GoogleMeet::fake() answers every call from the connector's faker and records it.
+ * Google Meet, the Laravel way: GoogleMeet::conferenceRecordGet([...]), or GoogleMeet::call('<operation>', [...]), runs an action, and
+ * GoogleMeet::fake() answers every call from the connector's faker and records it. Both
+ * are the plain-PHP GoogleMeetClient underneath, which needs no framework at all.
  *
  * @method static ConnectorResult call(string $operation, array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult conferenceRecordGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult conferenceRecordList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult participantGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult participantList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult participantSessionList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult recordingGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult recordingList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult smartNoteGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult smartNoteList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult spaceCreate(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult spaceEndConference(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult spaceGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult spaceUpdate(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult transcriptEntryList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult transcriptGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult transcriptList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
  * @method static void assertSent(string $operation, ?callable $callback = null)
  * @method static void assertNotSent(string $operation, ?callable $callback = null)
  * @method static void assertNothingSent()
@@ -27,7 +45,7 @@ final class GoogleMeet extends Facade
     /** Swap in the fake: no request leaves the app, and every call is recorded. */
     public static function fake(): GoogleMeetFake
     {
-        $fake = new GoogleMeetFake((array) static::$app['config']->get('connectors.google-meet', []));
+        $fake = GoogleMeetFake::fromSettings((array) static::$app['config']->get('connectors.google-meet', []));
         static::swap($fake);
 
         return $fake;
