@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ParticleAcademy\GoogleMeet\Laravel;
 
+use ParticleAcademy\GoogleMeet\GoogleMeetClient as Client;
 use Illuminate\Routing\Router;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,6 +23,10 @@ final class GoogleMeetServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../../config/google-meet.php', 'connectors.google-meet');
 
+        $this->app->singleton(Client::class, static fn ($app): Client => Client::fromSettings(
+            (array) $app['config']->get('connectors.google-meet', []),
+        ));
+        // The deprecated Laravel\GoogleMeetClient name, for apps that type-hinted it.
         $this->app->singleton(GoogleMeetClient::class, static fn ($app): GoogleMeetClient => new GoogleMeetClient(
             (array) $app['config']->get('connectors.google-meet', []),
         ));

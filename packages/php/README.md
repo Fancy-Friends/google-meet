@@ -2,21 +2,87 @@
 
 [![Fancified](art/fancified.svg)](https://particle.academy)
 
-Google Meet for [fancy-flow][flow] — as **four imported, versioned packages**, one
-per runtime. Not vendored source: a copy cannot be upgraded, and third-party APIs
-change.
+Google Meet as **four imported, versioned packages**, one per runtime: PHP (plain,
+with a Laravel facade when Laravel is there), Node, Python, and a `ui` package for
+[fancy-flow][flow]. Each works standalone, in any project; fancy-flow is optional.
+Not vendored source: a copy cannot be upgraded, and third-party APIs change.
 
 [flow]: https://github.com/Particle-Academy/fancy-flow
 
 | Runtime | Package | Install |
 |---|---|---|
-| Authoring surface (every host) | `@particle-academy/google-meet-ui` | `npm install @particle-academy/google-meet-ui` |
+| PHP 8.4+, any project (Laravel facade included) | `particle-academy/google-meet-php` | `composer require particle-academy/google-meet-php` |
 | Node | `@particle-academy/google-meet-js` | `npm install @particle-academy/google-meet-js` |
-| PHP 8.4+ | `particle-academy/google-meet-php` | `composer require particle-academy/google-meet-php` |
 | Python 3.11+ | `fancy-google-meet` | `pip install fancy-google-meet` |
+| fancy-flow authoring surface | `@particle-academy/google-meet-ui` | `npm install @particle-academy/google-meet-ui` |
 
-The `ui` package is the editor surface and is React on every host — a PHP or
-Python project installs it *and* its own runtime package, and never the `js` one.
+The `ui` package is the fancy-flow editor surface and is React on every host — a
+PHP or Python project using fancy-flow installs it *and* its own runtime package,
+and never the `js` one. Without fancy-flow you do not need it.
+
+## Use it
+
+Each package stands on its own. None of them needs a framework, and [fancy-flow][flow]
+is optional: it is what the `ui` package plugs into, not something the runtime
+packages depend on. Every example below runs in `fake` mode, so it works on a fresh
+install before you have an account; drop the mode (or set it to `live`) and pass
+credentials to reach Google Meet.
+
+### PHP — any project
+
+```php
+use ParticleAcademy\GoogleMeet\GoogleMeetClient;
+
+$client = new GoogleMeetClient(mode: 'fake');
+
+$result = $client->conferenceRecordGet([
+    'conferenceRecordId' => 'your-conference-record-id',
+]);
+
+$result->data; // the payload
+```
+
+One method per operation, or `$client->call('conference_record_get', [...])` by name. A real
+call takes `new GoogleMeetClient(mode: 'live', credentials: [...])`. Composer installs no
+Laravel package for this.
+
+### PHP — with Laravel
+
+The service provider and the facade are discovered automatically; nothing else changes.
+
+```php
+use ParticleAcademy\GoogleMeet\Laravel\GoogleMeet;
+
+$result = GoogleMeet::conferenceRecordGet([
+    'conferenceRecordId' => 'your-conference-record-id',
+]);
+```
+
+Credentials and the mode are read from `config('connectors.google-meet')`, filled from the
+environment (`GOOGLE_MEET_MODE` and the credential variables);
+`php artisan vendor:publish --tag=google-meet-config` copies the file to
+`config/connectors/google-meet.php`. In a test, `GoogleMeet::fake()`
+answers every call from the faker and records it for `assertSent`.
+
+### Node
+
+```ts
+import { googleMeetConferenceRecordGet } from "@particle-academy/google-meet-js";
+
+const result = await googleMeetConferenceRecordGet({ config: {
+  "conferenceRecordId": "your-conference-record-id"
+}, mode: "fake" });
+```
+
+### Python
+
+```python
+from fancy_google_meet import conference_record_get
+
+result = conference_record_get({
+    "conferenceRecordId": "your-conference-record-id",
+}, mode="fake")
+```
 
 ## What it costs you
 

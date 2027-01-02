@@ -36,7 +36,7 @@ from .actions.transcript_list import transcript_list
 from .faker import respond
 from .service import BASE_URLS, CONNECTOR_API_VERSION, REQUIRES, SANDBOX, SERVICE, TITLE, descriptor
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 __all__ = [
     "BASE_URLS",

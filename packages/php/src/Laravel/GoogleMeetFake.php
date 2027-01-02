@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ParticleAcademy\GoogleMeet\Laravel;
 
+use ParticleAcademy\GoogleMeet\GoogleMeetClient;
 use ParticleAcademy\Connectors\ConnectorResult;
 use ParticleAcademy\Connectors\Transport;
 use PHPUnit\Framework\Assert;
